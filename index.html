@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Sirf Tumhare Liye 💖</title>
+    <meta name="description" content="A special 3D romantic experience crafted with love.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="love-canvas"></canvas>
+
+    <!-- Nav -->
+    <nav id="nav-dots"></nav>
+
+    <!-- Music -->
+    <button id="music-toggle">
+        <svg id="music-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <svg id="music-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22" stroke-width="2.5"/></svg>
+    </button>
+
+    <!-- Shake prompt (mobile) -->
+    <div id="shake-hint" class="hidden">📱 Phone hilao for a surprise!</div>
+
+    <!-- ═══ 0 — HERO ═══ -->
+    <section class="page active" data-sec="0">
+        <div class="content">
+            <h1 class="hero-name">Smriti Babu</h1>
+            <p class="hero-tagline">Ye Sirf Tumhare Liye Hai 💖</p>
+            <div class="divider-line"></div>
+            <p class="hero-sub">Tumhara chehra dekh ke ham duniya bhool jaate hai…</p>
+            <div id="msg-box"><p id="msg" class="msg-text"></p></div>
+            <button class="btn-next" id="explore-btn">Aage Dekho <span>→</span></button>
+        </div>
+    </section>
+
+    <!-- ═══ 1 — TIMELINE ═══ -->
+    <section class="page" data-sec="1">
+        <div class="content content-scroll">
+            <h2 class="sec-heading">Hamari Kahani 📖</h2>
+            <div class="timeline" id="timeline"></div>
+        </div>
+    </section>
+
+    <!-- ═══ 2 — THINGS I REMEMBER ═══ -->
+    <section class="page" data-sec="2">
+        <div class="content">
+            <h2 class="sec-heading">Jo Ham Kabhi Nahi Bhoolenge 🧠💕</h2>
+            <div class="memory-cards" id="memory-cards"></div>
+        </div>
+    </section>
+
+    <!-- ═══ 3 — REASONS ═══ -->
+    <section class="page" data-sec="3">
+        <div class="content">
+            <h2 class="sec-heading">Kyun Karte Hai Tumse Itna Pyaar 💕</h2>
+            <div class="card-grid" id="reasons-grid"></div>
+        </div>
+    </section>
+
+    <!-- ═══ 4 — PROMISES ═══ -->
+    <section class="page" data-sec="4">
+        <div class="content">
+            <h2 class="sec-heading">Hamara Waada Hai Tumse 💍</h2>
+            <p class="sec-sub">Har ek waada dil se hai babu…</p>
+            <div class="promise-list" id="promise-list"></div>
+        </div>
+    </section>
+
+    <!-- ═══ 5 — PHOTO ═══ -->
+    <section class="page" data-sec="5">
+        <div class="content">
+            <h2 class="sec-heading">Hamari Ek Jhalak 📸</h2>
+            <div class="photo-frame" id="photo-frame">
+                <img src="us.jpg" alt="Ham dono" id="our-photo">
+                <div class="photo-glow"></div>
+            </div>
+            <p class="photo-caption">Ye pal hamesha yaad rahega… 💕</p>
+        </div>
+    </section>
+
+    <!-- ═══ 6 — SPIN WHEEL ═══ -->
+    <section class="page" data-sec="6">
+        <div class="content">
+            <h2 class="sec-heading">Pyaar Ka Chakkar 🎡</h2>
+            <p class="sec-sub">Spin karo aur dekho kya milta hai babu!</p>
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <canvas id="wheel-canvas" width="300" height="300"></canvas>
+            </div>
+            <button class="btn-next" id="spin-btn">Spin Karo! 🎰</button>
+            <div id="wheel-result" class="hidden"><p id="wheel-text"></p></div>
+        </div>
+    </section>
+
+    <!-- ═══ 7 — MOOD ═══ -->
+    <section class="page" data-sec="7">
+        <div class="content">
+            <h2 class="sec-heading">Udaas Mat Ho Babu 🤗</h2>
+            <p class="sec-sub">Ye buttons daba ke dekho jaanu…</p>
+            <div class="mood-grid">
+                <button class="mood-btn" id="btn-hug" data-emoji="🤗"><span class="m-icon">🫂</span>Virtual Hug</button>
+                <button class="mood-btn" id="btn-kiss" data-emoji="😘"><span class="m-icon">💋</span>Virtual Kiss</button>
+                <button class="mood-btn" id="btn-hearts" data-emoji="💖"><span class="m-icon">💝</span>Dher Saara Pyaar</button>
+                <button class="mood-btn" id="btn-stars" data-emoji="⭐"><span class="m-icon">🌟</span>Tum Hamari Star Ho</button>
+            </div>
+            <div id="mood-msg" class="hidden"><p id="mood-text"></p></div>
+            <div id="burst-container"></div>
+        </div>
+    </section>
+
+    <!-- ═══ 8 — LETTER ═══ -->
+    <section class="page" data-sec="8">
+        <div class="content">
+            <div class="envelope" id="envelope">
+                <div class="env-flap"></div>
+                <div class="env-body"><span class="env-icon">💌</span><small>Tap to open</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Overlay -->
+    <div class="letter-overlay hidden" id="letter-overlay">
+        <div class="letter-card">
+            <button id="close-letter">&times;</button>
+            <h2>Hamari Smriti Babu ko ❤️</h2>
+            <div class="letter-body">
+                <p>Ham jaante hai aaj tumhara din achha nahi raha babu, aur kaash ham tumhari saari pareshaaniyaan door kar paate. Lekin ek baat jaano — <strong>tum duniya ki sabse strong aur sabse khoobsurat insaan ho.</strong></p>
+                <p>Har toofan guzar jaata hai, har andheri raat ke baad suraj zaroor nikalta hai. Aur jab woh waqt aayega, ham yahan honge — tumhara haath thaam ke.</p>
+                <p>Tumhe perfect hone ki zaroorat nahi. Tumhe sab kuch samajhne ki zaroorat nahi. Bas <em>tum wahi raho jo tum ho</em> — kyunki woh kaafi se zyada hai babu. Woh sab kuch hai.</p>
+                <p>Jab duniya bhari lage, ham par tik jaao jaanu. Ham tumhara saath nibhaayenge. Jab tum khoyi hui lago, taaron ko dekho — har ek taara woh wajah hai jis wajah se hamein tumse pyaar hua.</p>
+                <p>Tum hamari subah ki dhoop ho, hamari zindagi ka sukoon ho, hamari muskurahat ki wajah ho. Aur kuch bhi — <strong>bilkul kuch bhi</strong> — ye kabhi nahi badlega.</p>
+                <p class="letter-sign">Hamesha tumhara… 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shake Surprise Overlay -->
+    <div id="shake-overlay" class="hidden">
+        <div class="shake-content">
+            <p class="shake-emoji">🤗💖🤗</p>
+            <p class="shake-msg" id="shake-msg"></p>
+        </div>
+    </div>
+
+    <!-- Pop Heart Tooltip -->
+    <div id="heart-popup" class="hidden">
+        <p id="heart-popup-text"></p>
+    </div>
+
+    <audio id="bg-music" loop preload="none">
+        <source src="https://cdn.pixabay.com/audio/2024/11/28/audio_3a1ed64a98.mp3" type="audio/mpeg">
+    </audio>
+
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }}
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
